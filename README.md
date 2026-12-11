@@ -69,78 +69,9 @@ Test metric per dataset, the mean over folds 0–5 at `--size 10k`:
   4,241–4,242; Product Sentiment 3,394 / 1,697; Box Office 4,938–4,939 / 2,469–2,470; OSHA Injury 3,231–3,232 /
   1,615–1,616; Books Goodreads 2,644–2,645 / 1,322–1,323; Korean Drama 1,098 / 549; IMDB Genre 533–534 / 266–267).
 
-### Elo boards
-
-#### Combined text classification (all 20 datasets, top 20 and ours)
-
-| # | Entry | Elo | 95% CI |
-|---|---|---|---|
-| 1 | Causilo 1.5 (CASE) | 2163 | 2024–2370 |
-| 2 | LimiX-2 (CASE) | 2120 | 1998–2303 |
-| 3 | Kumo-Tabular (CASE) | 2103 | 1985–2270 |
-| 4 | TabFM (CASE) | 2086 | 1973–2250 |
-| 5 | Kumo-Tabular-M (CASE) | 2046 | 1945–2192 |
-| 6 | Causilo 1.5 (TAR-L) | 2017 | 1941–2125 |
-| 7 | Mitra-v2 (CASE) | 2003 | 1909–2151 |
-| 8 | LimiX-2 (TAR-L) | 2002 | 1931–2094 |
-| 9 | Causilo 1.5 (LightTAR) | 1993 | 1915–2119 |
-| 10 | Causilo 1.5 (TILE) | 1992 | 1848–2261 |
-| 11 | Kumo-Tabular (LightTAR) | 1973 | 1910–2072 |
-| 12 | Kumo-Tabular (TAR-L) | 1961 | 1882–2059 |
-| 13 | TabPFN-3.5 (CASE) | 1960 | 1869–2092 |
-| 14 | Causilo 1.5 (Frozen-L) | 1957 | 1868–2085 |
-| 15 | LimiX-2 (TILE) | 1954 | 1806–2186 |
-| 16 | TabFM (TILE) | 1952 | 1826–2167 |
-| 17 | Kumo-Tabular (TILE) | 1951 | 1816–2168 |
-| 18 | Kumo-Tabular-M (LightTAR) | 1943 | 1883–2040 |
-| 19 | Kumo-Tabular-M (TILE) | 1939 | 1803–2143 |
-| 20 | TabFM (TAR-L) | 1934 | 1881–2018 |
-| **30** | **Kronecker-9B** | **1895** | **1791–2022** |
-
-#### Core text classification (10 datasets, top 20 and ours)
-
-| # | Entry | Elo | 95% CI |
-|---|---|---|---|
-| 1 | Causilo 1.5 (CASE) | 2292 | 2128–2625 |
-| 2 | **Kronecker-9B** | **2291** | 2177–2510 |
-| 3 | Kumo-Tabular (CASE) | 2262 | 2106–2561 |
-| 4 | TabFM (CASE) | 2260 | 2107–2547 |
-| 5 | LimiX-2 (CASE) | 2255 | 2106–2532 |
-| 6 | Kumo-Tabular-M (CASE) | 2225 | 2082–2494 |
-| 7 | Kumo-Tabular (LightTAR) | 2224 | 2140–2394 |
-| 8 | Causilo 1.5 (LightTAR) | 2223 | 2138–2405 |
-| 9 | Kumo-Tabular-M (LightTAR) | 2214 | 2125–2395 |
-| 10 | Causilo 1.5 (TAR-L) | 2213 | 2125–2382 |
-| 11 | TabPFN-3.5 (CASE) | 2197 | 2062–2455 |
-| 12 | LimiX-2 (LightTAR) | 2196 | 2094–2390 |
-| 13 | Kumo-Tabular (TAR-L) | 2195 | 2104–2376 |
-| 14 | Mitra-v2 (CASE) | 2175 | 2049–2400 |
-| 15 | LimiX-2 (TAR-L) | 2175 | 2074–2345 |
-| 16 | Kumo-Tabular-M (TAR-L) | 2158 | 2056–2329 |
-| 17 | TabPFN-3.5 (LightTAR) | 2151 | 2066–2303 |
-| 18 | Causilo (CASE) | 2148 | 2015–2390 |
-| 19 | Mitra-v2 (LightTAR) | 2144 | 2044–2314 |
-| 20 | TabFM (TAR-L) | 2142 | 2054–2284 |
-
-#### Extended text classification (10 datasets, top 10 and ours)
-
-| # | Entry | Elo | 95% CI |
-|---|---|---|---|
-| 1 | Causilo 1.5 (CASE) | 2319 | 2223–2523 |
-| 2 | LimiX-2 (CASE) | 2254 | 2158–2455 |
-| 3 | Kumo-Tabular (CASE) | 2191 | 2111–2361 |
-| 4 | TabFM (CASE) | 2148 | 2063–2335 |
-| 5 | Causilo 1.5 (TILE) | 2142 | 2015–2438 |
-| 6 | Causilo 1.5 (Frozen-L) | 2118 | 1980–2381 |
-| 7 | LimiX-2 (Frozen-L) | 2096 | 1991–2291 |
-| 8 | Kumo-Tabular-M (CASE) | 2096 | 2025–2254 |
-| 9 | LimiX-2 (TILE) | 2076 | 1959–2314 |
-| 10 | Mitra-v2 (CASE) | 2059 | 1950–2282 |
-| **69** | **Kronecker-9B** | **1730** | **1556–1907** |
-
-- The boards are our computation, not the maintainers'. We ran MulTaBench's own export code at upstream commit
-  [`404f996`](https://github.com/alanarazi7/MulTaBench/tree/404f996bc16de82891ef3d0bd90a352656a7f3ae) over its 218
-  entries plus our 120 results (`tables.py`).
+- The Elo ratings above are our computation, not the maintainers'. We ran MulTaBench's own export code at upstream
+  commit [`404f996`](https://github.com/alanarazi7/MulTaBench/tree/404f996bc16de82891ef3d0bd90a352656a7f3ae) over its
+  218 entries plus our 120 results (`tables.py`).
 - That code is bencheval's `compute_elo` with each dataset a task and each fold a split (`task_col=dataset`,
   `seed_column=fold`). It scores test error over folds 0–5, anchors RandomForest at 1000, and bootstraps the datasets
   1,000 times for the intervals.
