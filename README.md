@@ -106,17 +106,6 @@ The wrapper that does all of this is not copied here. It is `multabench/baseline
 with its lock `requirements-kronecker.txt`. Its `kron9b` trains the 8 seeds and predicts. Its `kron9b-adapters`
 predicts with the adapters on Hugging Face instead of training.
 
-## How our runs ran
-
-- **One Run per seed.** `seed.py` trains one seed of `kron9b` on one dataset-fold and keeps its adapter, so the 8 seeds
-  of a dataset-fold train on 8 GPUs at once.
-- **Merged test predictions.** Our submitted results came from predicting with each seed in its own Run and taking the
-  8 seeds' mean log-probability afterwards. That is the same computation as `kron9b-adapters`, which this repository's
-  `test` job runs. On Product Sentiment fold 1 and Fake Job Posting fold 1, `kron9b-adapters` reproduces our stored
-  test scores exactly.
-- **Preemptible GPUs.** Our seeds saved resume checkpoints, and a preempted seed continued from its last one. This
-  repository's launcher has no resume: a preempted seed restarts.
-
 ## Reproduce
 
 **On one H100 with MulTaBench.** `kron9b` and `kron9b-adapters` are in MulTaBench once PR #338 lands; until then,
