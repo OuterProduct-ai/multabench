@@ -20,7 +20,7 @@ import sys
 
 import pandas as pd
 
-ADAPTERS, REVISION = "outerproduct/kronecker-9b-multabench", "6bb5d7feb23e06434bbdc3923a83ade9682cc0fe"
+ADAPTERS, REVISION = "outerproduct/kronecker-9b-multabench", "738ce9e55087b3124c49314ddbc34187a5503be5"
 NAME = "Kronecker-9B"
 BOARDS = {
     "elo_core.csv": dict(tier="core", task="classification", modality="text"),

@@ -2,9 +2,9 @@
 
 License: [PolyForm Noncommercial 1.0.0](LICENSE).
 
-Models: [huggingface.co/outerproduct/kronecker-9b-multabench](https://huggingface.co/outerproduct/kronecker-9b-multabench/tree/6bb5d7feb23e06434bbdc3923a83ade9682cc0fe)
-at revision `6bb5d7fe`: the 480 LoRA adapters (CC BY-NC 4.0) for the 10 core text classification datasets (8 seeds for
-each of the 60 core dataset-folds, with each folder's `seeds.json`).
+Models: [huggingface.co/outerproduct/kronecker-9b-multabench](https://huggingface.co/outerproduct/kronecker-9b-multabench/tree/738ce9e55087b3124c49314ddbc34187a5503be5)
+at revision `738ce9e5`: the 960 LoRA adapters (CC BY-NC 4.0) for all 20 text classification datasets (10 core + 10
+extended; 8 seeds for each of the 120 dataset-folds, with each folder's `seeds.json`).
 
 Kronecker-9B is our entry on [MulTaBench](https://github.com/alanarazi7/MulTaBench), submitted in
 [alanarazi7/MulTaBench#338](https://github.com/alanarazi7/MulTaBench/pull/338). It fine-tunes
@@ -102,7 +102,7 @@ Test metric per dataset, the mean over folds 0–5 at `--size 10k`:
 - **Ensemble.** 8 seeds (42–49). The prediction is their mean log-probability, renormalized.
 
 The wrapper that does all of this is not copied here. It is `multabench/baselines/kronecker.py` in PR #338, at commit
-[`7446149`](https://github.com/alanarazi7/MulTaBench/blob/74461495f75c5dc84ee175f4cf52caf8916b49d6/multabench/baselines/kronecker.py),
+[`847cd42`](https://github.com/alanarazi7/MulTaBench/blob/847cd425f8d05fd34bb01234f9b846dc860d68a1/multabench/baselines/kronecker.py),
 with its lock `requirements-kronecker.txt`. Its `kron9b` trains the 8 seeds and predicts. Its `kron9b-adapters`
 predicts with the adapters on Hugging Face instead of training.
 
@@ -114,7 +114,7 @@ H100-hours for all 60 core dataset-folds.
 
 ```sh
 git clone https://github.com/alanarazi7/MulTaBench && cd MulTaBench
-git fetch origin pull/338/head && git checkout 74461495f75c5dc84ee175f4cf52caf8916b49d6  # until #338 lands
+git fetch origin pull/338/head && git checkout 847cd425f8d05fd34bb01234f9b846dc860d68a1  # until #338 lands
 source init.sh kronecker
 python benchmark.py --model kron9b-adapters --dataset_name MUL_TEXT_WINE_REVIEW --fold 0  # our adapters
 python benchmark.py --model kron9b --dataset_name MUL_TEXT_WINE_REVIEW --fold 0           # trains the 8 seeds
@@ -132,7 +132,7 @@ uv sync
 export OUTERPRODUCT_API_KEY=...
 git clone https://github.com/alanarazi7/MulTaBench ../MulTaBench
 git -C ../MulTaBench fetch origin pull/338/head
-git -C ../MulTaBench checkout 74461495f75c5dc84ee175f4cf52caf8916b49d6
+git -C ../MulTaBench checkout 847cd425f8d05fd34bb01234f9b846dc860d68a1
 uv run launch.py seeds --source ../MulTaBench
 uv run launch.py status
 uv run launch.py test --source ../MulTaBench

@@ -29,7 +29,7 @@ from pathlib import Path
 
 import outerproduct as op
 
-COMMIT = "74461495f75c5dc84ee175f4cf52caf8916b49d6"  # alanarazi7/MulTaBench PR #338
+COMMIT = "847cd425f8d05fd34bb01234f9b846dc860d68a1"  # alanarazi7/MulTaBench PR #338
 VOLUME = "multabench-kronecker-9b"
 REMOTE = "/root/MulTaBench"
 HERE = Path(__file__).resolve().parent
