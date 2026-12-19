@@ -1,0 +1,76 @@
+{
+  "model": "Qwen/Qwen3.5-9B",
+  "adapter_rate": 4e-05,
+  "max_epochs": 6,
+  "heads": {
+    "sqrt": {
+      "loss": "cumbce",
+      "dense_grid": true,
+      "interval_power": 0.5,
+      "residual": false
+    },
+    "logqr128": {
+      "loss": "log_pinball",
+      "dense_grid": false,
+      "quantiles": 128,
+      "extrapolate": true,
+      "residual": false
+    },
+    "uniform": {
+      "loss": "cumbce",
+      "dense_grid": true,
+      "grid": "uniform",
+      "residual": false
+    },
+    "scaled": {
+      "loss": "pinball",
+      "dense_grid": false,
+      "quantiles": 128,
+      "extrapolate": true,
+      "residual": true,
+      "relative_residual": true
+    }
+  },
+  "members": [
+    {
+      "seed": 42,
+      "head": "sqrt",
+      "weight": 0.125
+    },
+    {
+      "seed": 43,
+      "head": "sqrt",
+      "weight": 0.125
+    },
+    {
+      "seed": 44,
+      "head": "logqr128",
+      "weight": 0.125
+    },
+    {
+      "seed": 45,
+      "head": "logqr128",
+      "weight": 0.125
+    },
+    {
+      "seed": 46,
+      "head": "uniform",
+      "weight": 0.125
+    },
+    {
+      "seed": 47,
+      "head": "uniform",
+      "weight": 0.125
+    },
+    {
+      "seed": 48,
+      "head": "scaled",
+      "weight": 0.125
+    },
+    {
+      "seed": 49,
+      "head": "scaled",
+      "weight": 0.125
+    }
+  ]
+}
